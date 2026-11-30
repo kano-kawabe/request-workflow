@@ -97,9 +97,11 @@ public class Menu {
                 case 5:
                     System.out.print("完了にする申請のID：");
                     int completedId = scanner.nextInt();
+                    boolean found = false;
 
                     for(Request r : requests){
                         if(r.getID() == completedId ){
+                            found = true;
                             try{
                                 r.complete(tanaka);
                                 System.out.println("完了にしました");
@@ -107,6 +109,9 @@ public class Menu {
                                 System.out.println("エラー：" + e.getMessage());
                             }
                         }
+                    }
+                    if(!found){
+                        System.out.println("該当する申請はありません");
                     }
                     break;
                 
