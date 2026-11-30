@@ -49,9 +49,11 @@ public class Menu {
                 case 2:
                     System.out.print("提出する申請のID：");
                     int id = scanner.nextInt();
+                    boolean foundSubmit = false;
 
                     for(Request r : requests){
                         if(r.getID() == id ){
+                            foundSubmit = true;
                             try{
                                 r.submit();
                                 System.out.println("提出しました");
@@ -60,14 +62,19 @@ public class Menu {
                             }
                         }
                     }
+                    if(!foundSubmit){
+                        System.out.println("該当する申請はありません");
+                    }
                     break;
 
                 case 3:
                     System.out.print("承認する申請のID：");
                     int approveId = scanner.nextInt();
+                    boolean foundApprove = false;
 
                     for(Request r : requests){
                         if(r.getID() == approveId ){
+                            foundApprove = true;
                             try{
                                 r.approve(tanaka);
                                 System.out.println("承認しました");
@@ -76,14 +83,19 @@ public class Menu {
                             }
                         }
                     }
+                    if(!foundApprove){
+                        System.out.println("該当する申請はありません");
+                    }
                     break;
 
                 case 4:
                     System.out.print("差し戻す申請のID：");
                     int rejectedId = scanner.nextInt();
+                    boolean foundReject = false;
 
                     for(Request r : requests){
                         if(r.getID() == rejectedId ){
+                            foundReject = true;
                             try{
                                 r.reject(tanaka);
                                 System.out.println("差し戻しました");
@@ -91,6 +103,9 @@ public class Menu {
                                 System.out.println("エラー：" + e.getMessage());
                             }
                         }
+                    }
+                    if(!foundReject){
+                        System.out.println("該当する申請はありません");
                     }
                     break;
 
